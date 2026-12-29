@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Relatório técnico — Manual TEA + IA</title>
+  <style>
+    @page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+    @page :first { margin: 3cm 2cm 2cm 3cm; }
+    * { box-sizing: border-box; }
+    html { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000; }
+    body { margin: 0; line-height: 1.5; }
+    p { margin: 0 0 0.65em; text-align: justify; text-indent: 1.25cm; orphans: 3; widows: 3; }
+    h1, h2, h3 { page-break-after: avoid; }
+    h1 { margin: 0 0 1.2em; font-size: 12pt; text-transform: uppercase; }
+    h2 { margin: 1.5em 0 0.75em; font-size: 12pt; text-transform: uppercase; }
+    h3 { margin: 1.2em 0 0.6em; font-size: 12pt; }
+    h1 + p, h2 + p, h3 + p, .no-indent { text-indent: 0; }
+    .cover, .title-page { height: 24.7cm; display: flex; flex-direction: column; text-align: center; page-break-after: always; }
+    .cover .institution, .title-page .author { font-weight: bold; text-transform: uppercase; }
+    .cover .title { margin: auto 0; font-weight: bold; text-transform: uppercase; }
+    .cover .place, .title-page .place { margin-top: auto; }
+    .title-page .title { margin: 4.5cm 0 2.5cm; font-weight: bold; text-transform: uppercase; }
+    .nature { width: 50%; margin-left: 50%; text-align: justify; line-height: 1; font-size: 10pt; }
+    .nature p { text-indent: 0; }
+    .page-break { page-break-before: always; }
+    .pre-title { text-align: center; font-weight: bold; text-transform: uppercase; }
+    .abstract { line-height: 1.5; }
+    .keywords { text-indent: 0; }
+    .toc { line-height: 1.5; }
+    .toc-row { display: flex; gap: .4em; }
+    .toc-row span:nth-child(2) { flex: 1; border-bottom: 1px dotted #777; transform: translateY(-.45em); }
+    ul, ol { margin: 0.4em 0 0.8em 1.25cm; }
+    li { margin-bottom: .25em; text-align: justify; }
+    table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 10pt; line-height: 1.2; page-break-inside: avoid; }
+    caption { text-align: left; font-size: 10pt; margin-bottom: .35em; }
+    th, td { border: 1px solid #000; padding: .35em .45em; vertical-align: top; text-align: left; }
+    th { font-weight: bold; }
+    .source { margin-top: -.6em; font-size: 10pt; text-indent: 0; }
+    .diagram { margin: 1em auto; padding: 1em; border: 1px solid #000; font-family: "Courier New", monospace; font-size: 9pt; line-height: 1.25; white-space: pre-wrap; page-break-inside: avoid; }
+    code { font-family: "Courier New", monospace; font-size: 10pt; }
+    .references p { margin-bottom: 1em; text-align: left; text-indent: 0; line-height: 1; }
+    .note { border-left: 4px solid #555; padding: .5em .8em; font-size: 10pt; line-height: 1.2; margin: 1em 0; }
+    .note p { text-indent: 0; margin: 0; }
+    .status-implemented { background: #e6f4ea; }
+    .status-prepared { background: #fff4cc; }
+    .status-future { background: #eee; }
+    .signature { margin-top: 3cm; text-align: center; }
+    .signature::before { content: ""; display: block; width: 9cm; border-top: 1px solid #000; margin: 0 auto .3em; }
+    a { color: #000; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="institution">[NOME DA INSTITUIÇÃO]<br>[NOME DO CURSO OU PROGRAMA]</div>
+    <div class="title">TAMIA CARVALHO<br><br>MANUAL DE CONDUTAS MÉDICAS INTEGRADO À INTELIGÊNCIA ARTIFICIAL COMO FERRAMENTA NA ASSISTÊNCIA A CRIANÇAS COM TRANSTORNO DO ESPECTRO AUTISTA (TEA)<br><br>RELATÓRIO TÉCNICO DO PROTÓTIPO WEB</div>
+    <div class="place">[CIDADE]<br>2026</div>
+  </section>
+
+  <section class="title-page">
+    <div class="author">TAMIA CARVALHO</div>
+    <div class="title">MANUAL DE CONDUTAS MÉDICAS INTEGRADO À INTELIGÊNCIA ARTIFICIAL COMO FERRAMENTA NA ASSISTÊNCIA A CRIANÇAS COM TRANSTORNO DO ESPECTRO AUTISTA (TEA): RELATÓRIO TÉCNICO DO PROTÓTIPO WEB</div>
+    <div class="nature"><p>Relatório técnico apresentado ao [NOME DO CURSO/PROGRAMA] da [NOME DA INSTITUIÇÃO], como parte do projeto acadêmico na área de Auditoria em Saúde.</p><p>Orientador(a): Prof.(a) [NOME DO(A) ORIENTADOR(A)].</p></div>
+    <div class="place">[CIDADE]<br>2026</div>
+  </section>
+
+  <section class="page-break">
+    <div class="pre-title">RESUMO</div>
+    <p class="abstract">Este relatório documenta a concepção e a implementação inicial do protótipo web <em>Manual TEA + IA</em>, proposto como sistema de suporte à decisão para a triagem de solicitações terapêuticas relacionadas a crianças com Transtorno do Espectro Autista. O problema abordado é a necessidade de organizar informações documentais, regras e evidências de modo rastreável para apoiar o trabalho do médico auditor, sem substituir seu julgamento profissional. Adotou-se desenvolvimento incremental orientado a protótipo, com separação por domínios, contratos tipados, validação por esquemas e regras determinísticas. A versão examinada contém interface navegável, dados sintéticos, rotas HTTP demonstrativas, três classes preliminares de recomendação, esquemas de auditoria e análise, prompts versionados e testes unitários. O núcleo utiliza Next.js, React, TypeScript, Tailwind CSS, Zod e Vitest. As integrações com OpenAI, Supabase, armazenamento, extração de PDF e recuperação aumentada por geração estão apenas preparadas arquiteturalmente e não constituem funcionalidades ativas. O protótipo foi projetado para preservar supervisão humana, informar suas limitações e impedir que resultados simulados sejam apresentados como decisões clínicas. Conclui-se que a fundação implementada demonstra o fluxo e a arquitetura do produto, mas requer validação médica, regulatória, ética e técnica antes de qualquer estudo com dados reais ou uso assistencial.</p>
+    <p class="keywords"><strong>Palavras-chave:</strong> transtorno do espectro autista; auditoria em saúde; inteligência artificial; sistema de suporte à decisão; protótipo web.</p>
+
+    <div class="pre-title" style="margin-top:3em">ABSTRACT</div>
+    <p class="abstract">This report documents the design and initial implementation of the <em>Manual TEA + IA</em> web prototype, proposed as a decision-support system for screening therapy requests concerning children with Autism Spectrum Disorder. The solution aims to organize documentary information, rules and evidence in a traceable manner to support medical auditors without replacing professional judgment. An incremental, prototype-oriented approach was adopted, with domain separation, typed contracts, schema validation and deterministic rules. The examined version includes a navigable interface, synthetic data, demonstrative HTTP routes, three preliminary recommendation classes, audit and analysis schemas, versioned prompts and unit tests. Its core stack comprises Next.js, React, TypeScript, Tailwind CSS, Zod and Vitest. OpenAI, Supabase, document storage, PDF extraction and retrieval-augmented generation are architecturally prepared but not active features. The prototype preserves human oversight and explicitly communicates its limitations. Further medical, regulatory, ethical and technical validation is required before any use with real data or in healthcare practice.</p>
+    <p class="keywords"><strong>Keywords:</strong> autism spectrum disorder; health audit; artificial intelligence; decision support system; web prototype.</p>
+  </section>
+
+  <section class="page-break toc">
+    <div class="pre-title">SUMÁRIO</div>
+    <div class="toc-row"><strong>1 INTRODUÇÃO</strong><span></span></div>
+    <div class="toc-row"><strong>2 OBJETIVOS</strong><span></span></div>
+    <div class="toc-row"><strong>3 FUNDAMENTAÇÃO DA SOLUÇÃO</strong><span></span></div>
+    <div class="toc-row"><strong>4 METODOLOGIA DE DESENVOLVIMENTO</strong><span></span></div>
+    <div class="toc-row"><strong>5 ARQUITETURA E ORGANIZAÇÃO DO CÓDIGO</strong><span></span></div>
+    <div class="toc-row"><strong>6 TECNOLOGIAS E FERRAMENTAS</strong><span></span></div>
+    <div class="toc-row"><strong>7 FUNCIONALIDADES IMPLEMENTADAS</strong><span></span></div>
+    <div class="toc-row"><strong>8 BACK-END E CONTRATOS DE DADOS</strong><span></span></div>
+    <div class="toc-row"><strong>9 INTELIGÊNCIA ARTIFICIAL E RAG</strong><span></span></div>
+    <div class="toc-row"><strong>10 REGRAS DE NEGÓCIO</strong><span></span></div>
+    <div class="toc-row"><strong>11 QUALIDADE, TESTES E SEGURANÇA</strong><span></span></div>
+    <div class="toc-row"><strong>12 ESTADO ATUAL, LIMITAÇÕES E EVOLUÇÃO</strong><span></span></div>
+    <div class="toc-row"><strong>13 CONSIDERAÇÕES FINAIS</strong><span></span></div>
+    <div class="toc-row"><strong>REFERÊNCIAS</strong><span></span></div>
+    <div class="toc-row"><strong>APÊNDICE A — INVENTÁRIO TÉCNICO</strong><span></span></div>
+  </section>
+
+  <main class="page-break">
+    <h1>1 INTRODUÇÃO</h1>
+    <p>O projeto “Manual de Condutas Médicas Integrado à Inteligência Artificial como Ferramenta na Assistência a Crianças com Transtorno do Espectro Autista (TEA)” propõe uma aplicação web de apoio à auditoria em saúde. A ferramenta foi concebida para receber informações de solicitações terapêuticas, organizar dados relevantes, conferir requisitos objetivos, recuperar fundamentos de uma base documental e produzir uma minuta preliminar destinada à revisão humana.</p>
+    <p>O posicionamento do produto é deliberadamente restrito: trata-se de sistema de suporte à decisão, não de sistema autônomo de autorização, negativa, diagnóstico ou prescrição. A decisão final deve permanecer sob responsabilidade de profissional habilitado. Na fase acadêmica, empregam-se exclusivamente dados sintéticos, evitando exposição de informações clínicas ou identificação de crianças.</p>
+    <p>Este relatório descreve fielmente a versão <strong>0.1.0</strong> do repositório analisado em 13 de setembro de 2026. A distinção entre funcionalidades implementadas e planejadas é mantida ao longo do texto para assegurar transparência científica e técnica.</p>
+
+    <h2>1.1 PROBLEMA E JUSTIFICATIVA</h2>
+    <p>A análise de laudos e planos terapêuticos pode envolver múltiplos campos documentais, justificativas, conflitos internos e consulta a referências. A hipótese do projeto é que uma interface estruturada, associada a regras objetivas e futura recuperação documental, poderá reduzir esforço de triagem e melhorar a rastreabilidade, sem retirar do auditor a responsabilidade decisória.</p>
+    <p>A escolha de uma aplicação web permite demonstração por navegador, distribuição por link e manutenção de um único código-base. Next.js é definido por sua documentação como um framework React para aplicações web de pilha completa e oferece App Router e manipuladores de rota, o que sustenta a união entre interface e uma camada de API no mesmo projeto (VERCEL, 2026a; VERCEL, 2026b).</p>
+
+    <h1>2 OBJETIVOS</h1>
+    <h2>2.1 OBJETIVO GERAL</h2>
+    <p>Desenvolver e documentar um protótipo web navegável que demonstre como um manual digital, regras determinísticas e uma futura camada de inteligência artificial podem apoiar a auditoria de solicitações terapêuticas relacionadas ao TEA.</p>
+    <h2>2.2 OBJETIVOS ESPECÍFICOS</h2>
+    <ul>
+      <li>representar o fluxo de login, painel, listagem, abertura, análise e parecer;</li>
+      <li>modelar auditorias, estados do processo e recomendações preliminares;</li>
+      <li>validar entradas e saídas por esquemas tipados;</li>
+      <li>separar regras objetivas de futuras interpretações produzidas por IA;</li>
+      <li>preparar contratos para documentos, banco de dados e serviços de IA;</li>
+      <li>utilizar apenas dados fictícios na demonstração;</li>
+      <li>registrar limitações e impedir alegações de capacidade clínica inexistente;</li>
+      <li>oferecer base testável e extensível para as próximas fases.</li>
+
+    <h1>3 FUNDAMENTAÇÃO DA SOLUÇÃO</h1>
+    <h2>3.1 SISTEMA DE SUPORTE À DECISÃO</h2>
+    <p>O conceito operacional adotado é o de copiloto do auditor. O sistema organiza a solicitação, apresenta verificações e propõe uma minuta; o profissional examina os documentos, as fontes e as limitações antes de decidir. Essa escolha reduz risco de automação indevida e é coerente com o princípio de supervisão humana definido no próprio projeto.</p>
+    <h2>3.2 RASTREABILIDADE</h2>
+    <p>A arquitetura futura prevê associação de cada conclusão a identificadores de fonte, página e seção. O esquema <code>AnalysisResult</code> já contém uma coleção de verificações, explicação e <code>sourceIds</code>. A rastreabilidade pretendida inclui ainda versões do prompt, das regras e da base documental.</p>
+    <h2>3.3 DADOS SINTÉTICOS</h2>
+    <p>Os três casos existentes — conforme, revisão humana e documentação insuficiente — são simulações. Seus pacientes são identificados apenas como “Paciente A”, “Paciente B” e “Paciente C”, com protocolos iniciados por <code>DEMO</code>. Nenhum laudo clínico real integra o repositório.</p>
+
+    <h1>4 METODOLOGIA DE DESENVOLVIMENTO</h1>
+    <p>Foi adotada uma estratégia incremental, orientada a protótipo e redução de risco. A primeira entrega priorizou estrutura, navegação, contratos e uma experiência demonstrável. Integrações externas foram adiadas até que os critérios médicos e os casos fictícios sejam validados pela autora e pelo orientador.</p>
+    <h2>4.1 ETAPAS EXECUTADAS</h2>
+    <ol>
+      <li>levantamento do problema, dos usuários e do fluxo pretendido;</li>
+      <li>seleção de arquitetura full-stack em repositório único;</li>
+      <li>criação do projeto Next.js com TypeScript, App Router, Tailwind CSS e ESLint;</li>
+      <li>organização por domínios: auditorias, documentos, análise, regras e base de conhecimento;</li>
+      <li>construção do shell visual, telas e navegação demonstrativa;</li>
+      <li>modelagem de tipos, esquemas e contratos de repositório;</li>
+      <li>implementação do primeiro motor determinístico;</li>
+      <li>criação de prompts versionados e interfaces preparatórias;</li>
+      <li>adição de testes unitários, verificação estática, lint e build de produção;</li>
+      <li>versionamento com Git e publicação do código em repositório remoto.</li>
+    </ol>
+    <h2>4.2 ESTRATÉGIA MOCK-FIRST</h2>
+    <p>O método <em>mock-first</em> utiliza dados controlados para validar navegação e comunicação visual antes de incorporar banco, arquivos e modelo de linguagem. A estratégia garante uma demonstração estável e permite que especialistas corrijam regras sem custo de reimplementação das telas.</p>
+
+    <h1>5 ARQUITETURA E ORGANIZAÇÃO DO CÓDIGO</h1>
+    <p>A solução segue arquitetura modular de aplicação web em um único repositório. O Next.js fornece interface e camada Backend for Frontend por meio de <em>Route Handlers</em>. A documentação do framework esclarece que esses manipuladores criam endpoints HTTP, embora não constituam, por si sós, substituto universal para um back-end dedicado (VERCEL, 2026c).</p>
+    <div class="diagram">NAVEGADOR
+  │
+  ├── Interface React / Next.js App Router
+  │     ├── Login demonstrativo
+  │     ├── Dashboard e auditorias
+  │     ├── Análise e parecer
+  │     └── Base de conhecimento
+  │
+  └── Route Handlers (/api)
+        ├── validação Zod
+        ├── dados demonstrativos
+        ├── motor de regras
+        └── contratos futuros
+              ├── Supabase
+              ├── Parser de PDF
+              └── OpenAI / RAG</div>
+    <p class="source">Fonte: elaborado pelos autores com base no repositório do projeto (2026).</p>
+    <h2>5.1 DIRETÓRIO APP</h2>
+    <p>O diretório <code>app</code> contém páginas e endpoints. Grupos de rota entre parênteses separam autenticação e plataforma sem alterar os endereços públicos. Segmentos dinâmicos como <code>[auditId]</code> representam o identificador da auditoria. Essa organização decorre do roteamento por sistema de arquivos do App Router (VERCEL, 2026b).</p>
+    <h2>5.2 COMPONENTES, CONFIGURAÇÃO E BIBLIOTECAS</h2>
+    <p><code>components</code> reúne o shell da aplicação, cabeçalhos e indicadores reutilizáveis. <code>config</code> centraliza navegação, ambiente e dados de demonstração. <code>lib</code> mantém utilitários e fronteiras de integração com serviços externos.</p>
+    <h2>5.3 MÓDULOS DE DOMÍNIO</h2>
+    <p><code>modules</code> concentra o negócio: tipos, esquemas e serviço de auditoria; esquema e prompts de análise; contrato do parser de documentos; tipos da base de conhecimento; e composição determinística da recomendação. Essa proximidade entre contratos e domínio reduz acoplamento com a interface.</p>
+
+    <h1>6 TECNOLOGIAS E FERRAMENTAS</h1>
+    <table>
+      <caption>Quadro 1 — Tecnologias efetivamente presentes no repositório</caption>
+      <thead><tr><th>Tecnologia</th><th>Versão declarada</th><th>Finalidade no projeto</th></tr></thead>
+      <tbody>
+        <tr><td>Next.js</td><td>16.2.12</td><td>Framework full-stack, App Router, renderização, layouts e endpoints.</td></tr>
+        <tr><td>React / React DOM</td><td>19.2.4</td><td>Composição declarativa da interface em componentes reutilizáveis.</td></tr>
+        <tr><td>TypeScript</td><td>5.x</td><td>Tipagem estática, contratos e verificação antecipada de incompatibilidades.</td></tr>
+        <tr><td>Tailwind CSS</td><td>4.x</td><td>Estilização utilitária, responsividade e consistência visual.</td></tr>
+        <tr><td>Zod</td><td>4.4.3+</td><td>Validação em tempo de execução e inferência de tipos para entradas e análises.</td></tr>
+        <tr><td>React Hook Form</td><td>7.83.0+</td><td>Dependência preparada para gerenciamento de formulários.</td></tr>
+        <tr><td>Lucide React</td><td>1.27.0+</td><td>Ícones vetoriais usados na navegação e nos indicadores.</td></tr>
+        <tr><td>clsx / tailwind-merge</td><td>2.1.1+ / 3.6.0+</td><td>Composição e resolução de classes CSS.</td></tr>
+        <tr><td>Vitest</td><td>4.1.10+</td><td>Execução dos testes unitários.</td></tr>
+        <tr><td>ESLint</td><td>9.x</td><td>Análise estática e padronização do código.</td></tr>
+        <tr><td>npm / Node.js</td><td>gerenciadas pelo ambiente</td><td>Instalação de dependências e execução dos scripts.</td></tr>
+        <tr><td>Git / GitHub</td><td>controle distribuído</td><td>Versionamento, histórico e hospedagem do código-fonte.</td></tr>
+      </tbody>
+    </table>
+    <p class="source">Fonte: <code>package.json</code>, <code>package-lock.json</code> e repositório do projeto (2026).</p>
+    <p>React estrutura interfaces a partir de componentes combináveis (META, 2026). TypeScript acrescenta sintaxe de tipos ao JavaScript e auxilia a detecção antecipada de erros (MICROSOFT, 2026). Tailwind CSS gera estilos a partir de classes utilitárias detectadas no código e oferece variantes responsivas <em>mobile-first</em> (TAILWIND LABS, 2026). Zod valida dados por esquemas com inferência estática (ZOD, 2026), enquanto Vitest executa testes com suporte a TypeScript (VITEST, 2026).</p>
+
+    <h1>7 FUNCIONALIDADES IMPLEMENTADAS</h1>
+    <h2>7.1 INTERFACE E NAVEGAÇÃO</h2>
+    <p>A aplicação redireciona a raiz para o dashboard. A área de autenticação contém login demonstrativo sem autenticação real. A plataforma utiliza menu lateral responsivo, cabeçalho institucional e aviso de uso exclusivo de dados fictícios.</p>
+    <table>
+      <caption>Quadro 2 — Rotas de interface</caption>
+      <thead><tr><th>Rota</th><th>Função</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td><code>/login</code></td><td>Acesso visual ao modo demonstrativo.</td><td>Implementada; não autentica.</td></tr>
+        <tr><td><code>/dashboard</code></td><td>Indicadores e auditorias recentes.</td><td>Implementada com mocks.</td></tr>
+        <tr><td><code>/auditorias</code></td><td>Tabela dos três cenários.</td><td>Implementada com mocks.</td></tr>
+        <tr><td><code>/auditorias/nova</code></td><td>Formulário e área de documentos.</td><td>Visual; upload desabilitado.</td></tr>
+        <tr><td><code>/auditorias/[auditId]</code></td><td>Resumo e acesso à análise e minuta.</td><td>Implementada.</td></tr>
+        <tr><td><code>/auditorias/[auditId]/analise</code></td><td>Documento simulado e verificações.</td><td>Implementada com checks mockados.</td></tr>
+        <tr><td><code>/auditorias/[auditId]/parecer</code></td><td>Minuta editável demonstrativa.</td><td>Implementada; não persiste.</td></tr>
+        <tr><td><code>/base-conhecimento</code></td><td>Estado da futura indexação.</td><td>Tela vazia intencionalmente.</td></tr>
+      </tbody>
+    </table>
+    <h2>7.2 DESIGN E RESPONSIVIDADE</h2>
+    <p>A identidade utiliza verde escuro, superfícies claras, estados em verde, âmbar e cinza, bordas suaves e cartões. Variantes responsivas reorganizam a interface entre dispositivos móveis e telas amplas. O Tailwind adota abordagem <em>mobile-first</em>, na qual estilos sem prefixo valem para tamanhos menores e são ampliados por pontos de quebra (TAILWIND LABS, 2026).</p>
+
+    <h1>8 BACK-END E CONTRATOS DE DADOS</h1>
+    <h2>8.1 ENDPOINTS EXISTENTES</h2>
+    <table>
+      <caption>Quadro 3 — Endpoints demonstrativos</caption>
+      <thead><tr><th>Método e rota</th><th>Comportamento atual</th></tr></thead>
+      <tbody>
+        <tr><td>GET <code>/api/audits</code></td><td>Retorna os três casos sintéticos e identifica modo demo.</td></tr>
+        <tr><td>POST <code>/api/audits</code></td><td>Valida JSON com Zod e devolve auditoria temporária com UUID.</td></tr>
+        <tr><td>GET <code>/api/audits/[auditId]</code></td><td>Localiza caso sintético ou responde HTTP 404.</td></tr>
+        <tr><td>POST <code>/api/audits/[auditId]/documents</code></td><td>Responde HTTP 501, sinalizando upload não implementado.</td></tr>
+        <tr><td>POST <code>/api/audits/[auditId]/analyze</code></td><td>Responde HTTP 501, sinalizando pipeline não implementado.</td></tr>
+        <tr><td>PUT <code>/api/audits/[auditId]/opinion</code></td><td>Responde HTTP 501, sinalizando persistência não implementada.</td></tr>
+        <tr><td>GET <code>/api/knowledge-base</code></td><td>Retorna coleção vazia em modo demo.</td></tr>
+        <tr><td>POST <code>/api/knowledge-base</code></td><td>Responde HTTP 501 enquanto referências não forem validadas.</td></tr>
+      </tbody>
+    </table>
+    <p>Os endpoints seguem as APIs <code>Request</code> e <code>Response</code> da Web, suportadas pelos Route Handlers do App Router (VERCEL, 2026c). O uso explícito de HTTP 501 evita que uma integração ausente pareça funcional.</p>
+    <h2>8.2 MODELO DE AUDITORIA</h2>
+    <p>O tipo <code>Audit</code> possui identificador, protocolo, pseudônimo do paciente, data, estado, recomendação e resumo. Os estados de ciclo de vida previstos são rascunho, envio, processamento, concluído, revisão necessária, falha e arquivado. As recomendações possíveis são: conforme, revisão humana e documentação insuficiente.</p>
+    <h2>8.3 ESQUEMA DE ANÁLISE</h2>
+    <p>O esquema Zod para a futura resposta de IA exige recomendação, confiança numérica, dados extraídos, terapias, verificações, resumo, minuta e limitações. Cada verificação inclui código, rótulo, estado, explicação e fontes. Assim, respostas fora do contrato poderão ser rejeitadas antes de chegar à interface.</p>
+
+    <h1>9 INTELIGÊNCIA ARTIFICIAL E RAG</h1>
+    <h2>9.1 SITUAÇÃO ATUAL</h2>
+    <p>Não há chamada ativa à OpenAI, modelo de linguagem, vetor, busca semântica ou RAG na versão examinada. Existe apenas o tipo <code>AiClient</code>, que descreve operações futuras de extração e geração de análise, além das variáveis de ambiente previstas. A chave deverá permanecer exclusivamente no servidor.</p>
+    <h2>9.2 PROMPTS VERSIONADOS</h2>
+    <p>Dois prompts iniciais foram armazenados como <code>extraction.v1</code> e <code>analysis.v1</code>. O primeiro instrui a extrair somente informações explícitas, retornar valor nulo para ausências e não diagnosticar nem prescrever. O segundo limita a análise aos documentos, regras e trechos fornecidos, exige explicação e fonte e determina revisão humana em situações de dúvida.</p>
+    <h2>9.3 PIPELINE PLANEJADO</h2>
+    <div class="diagram">PDF fictício → extração de texto por página
+→ extração estruturada pelo modelo
+→ validação do JSON pelo Zod
+→ verificações determinísticas
+→ recuperação de trechos na base aprovada (RAG)
+→ geração de resumo e minuta
+→ composição do estado pelo código
+→ revisão obrigatória pelo auditor</div>
+    <p class="source">Fonte: elaborado pelos autores (2026).</p>
+    <p>RAG, ou geração aumentada por recuperação, é apresentado aqui como arquitetura futura: antes da redação, o sistema deverá recuperar trechos de um conjunto documental controlado. Isso não elimina erros do modelo; por essa razão, a proposta exige fontes, sinalização de ausência de evidência e revisão humana.</p>
+
+    <h1>10 REGRAS DE NEGÓCIO</h1>
+    <p>O primeiro motor implementado é a função <code>composeRecommendation</code>. Ela recebe quatro verificações booleanas e produz uma classificação preliminar. Campos críticos ausentes têm prioridade e resultam em documentação insuficiente. Conflito, ausência de justificativa clínica ou falta de evidência na base encaminham o caso para revisão humana. Somente a ausência desses alertas produz o estado “conforme”.</p>
+    <div class="diagram">SE campos críticos ausentes
+  ENTÃO documentação insuficiente
+SENÃO SE conflito OU justificativa ausente OU evidência não encontrada
+  ENTÃO revisão humana
+SENÃO
+  ENTÃO conforme
+
+Em todos os casos: recomendação preliminar, nunca decisão definitiva.</div>
+    <p>A regra é técnica e demonstrativa. Os critérios médicos e regulatórios que alimentarão cada variável ainda precisam ser definidos pela autora, pelo orientador e por referências oficiais. O desenvolvimento não deve converter suposições da equipe técnica em condutas clínicas.</p>
+
+    <h1>11 QUALIDADE, TESTES E SEGURANÇA</h1>
+    <h2>11.1 TESTES E VERIFICAÇÕES</h2>
+    <p>O projeto contém três testes unitários do motor de recomendação: prioridade de campos críticos, encaminhamento por justificativa ausente e resultado conforme quando todas as verificações são satisfeitas. Vitest foi selecionado por suportar TypeScript e execução compatível com a sintaxe do ecossistema moderno (VITEST, 2026).</p>
+    <p>Os scripts disponíveis são: <code>npm run lint</code>, <code>npm run typecheck</code>, <code>npm test</code> e <code>npm run build</code>. Eles cobrem, respectivamente, análise estática, verificação do compilador, testes automatizados e geração otimizada de produção.</p>
+    <h2>11.2 SEGURANÇA E PRIVACIDADE</h2>
+    <ul>
+      <li>dados demonstrativos não identificam pessoas reais;</li>
+      <li>arquivos de ambiente são ignorados pelo Git, preservando chaves locais;</li>
+      <li>o arquivo <code>.env.example</code> documenta nomes de variáveis sem valores secretos;</li>
+      <li>o futuro cliente da OpenAI é reservado à execução no servidor;</li>
+      <li>rotas incompletas retornam erro explícito, não sucesso simulado;</li>
+      <li>a interface informa que o resultado não substitui o auditor.</li>
+    </ul>
+    <p>Uma implantação com dados pessoais exigirá, além dessas medidas, análise de base legal, minimização, controle de acesso, criptografia, retenção, auditoria, resposta a incidentes, contratos com operadores e avaliação de impacto. Tais controles não estão implementados no protótipo.</p>
+
+    <h1>12 ESTADO ATUAL, LIMITAÇÕES E EVOLUÇÃO</h1>
+    <table>
+      <caption>Quadro 4 — Matriz de maturidade funcional</caption>
+      <thead><tr><th>Elemento</th><th>Estado</th><th>Evidência no código</th></tr></thead>
+      <tbody>
+        <tr class="status-implemented"><td>Navegação e interface responsiva</td><td>Implementado</td><td>Páginas em <code>app/(platform)</code> e componentes.</td></tr>
+        <tr class="status-implemented"><td>Dados e casos sintéticos</td><td>Implementado</td><td><code>config/demo.ts</code>.</td></tr>
+        <tr class="status-implemented"><td>Validação de criação de auditoria</td><td>Implementado</td><td>Zod e POST <code>/api/audits</code>.</td></tr>
+        <tr class="status-implemented"><td>Motor de recomendação e testes</td><td>Implementado</td><td><code>modules/rules</code> e <code>tests/unit</code>.</td></tr>
+        <tr class="status-prepared"><td>Autenticação e Supabase</td><td>Preparado</td><td>Telas, variáveis e tipos; sem cliente ativo.</td></tr>
+        <tr class="status-prepared"><td>Upload e parser de PDF</td><td>Preparado</td><td>Interface e contrato; endpoint responde 501.</td></tr>
+        <tr class="status-prepared"><td>OpenAI e análise estruturada</td><td>Preparado</td><td>Contrato, prompts e schema; sem chamada externa.</td></tr>
+        <tr class="status-prepared"><td>Base de conhecimento e RAG</td><td>Preparado</td><td>Tipos e tela; coleção vazia e sem indexação.</td></tr>
+        <tr class="status-future"><td>Validação clínica e regulatória</td><td>Futuro</td><td>Depende de especialistas e fontes oficiais.</td></tr>
+        <tr class="status-future"><td>Uso com dados reais</td><td>Fora do escopo atual</td><td>Exige governança, LGPD e validações adicionais.</td></tr>
+      </tbody>
+    </table>
+    <h2>12.1 PRÓXIMAS ETAPAS RECOMENDADAS</h2>
+    <ol>
+      <li>validar os campos obrigatórios e a árvore de decisão com a autora e o orientador;</li>
+      <li>produzir três laudos inteiramente fictícios e seus gabaritos;</li>
+      <li>conectar o formulário às validações já definidas;</li>
+      <li>implementar autenticação, banco e armazenamento privado;</li>
+      <li>extrair texto de PDFs com preservação de páginas;</li>
+      <li>cadastrar somente referências aprovadas e versionadas;</li>
+      <li>integrar IA com saída estruturada e testes de regressão;</li>
+      <li>realizar avaliação de usabilidade com usuários do domínio;</li>
+      <li>preparar roteiro e vídeo de contingência para a banca.</li>
+
+    <h1>13 CONSIDERAÇÕES FINAIS</h1>
+    <p>O protótipo Manual TEA + IA possui uma fundação técnica coerente com sua finalidade acadêmica. A escolha de Next.js e TypeScript permitiu reunir interface, rotas e contratos em um repositório único. A organização por domínios, os esquemas Zod, o motor determinístico e os testes reduzem o risco de que decisões importantes fiquem ocultas em prompts ou componentes visuais.</p>
+    <p>O resultado atual demonstra o produto, sua navegação e suas fronteiras, mas não constitui sistema de inteligência artificial operacional nem dispositivo pronto para contexto assistencial. Essa limitação foi incorporada como requisito de transparência. A continuidade do trabalho deve priorizar validação dos critérios, documentos fictícios com gabarito, rastreabilidade das fontes e supervisão humana.</p>
+    <p>Como entrega acadêmica, o valor do protótipo está tanto nas telas construídas quanto na explicitação de responsabilidades: código tradicional valida e controla o fluxo; uma futura IA interpretará linguagem livre e auxiliará na redação; o profissional habilitado examinará o caso e decidirá.</p>
+
+    <section class="page-break references">
+      <h1>REFERÊNCIAS</h1>
+      <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>ABNT NBR 14724:2024</strong>: informação e documentação — trabalhos acadêmicos — apresentação. Rio de Janeiro: ABNT, 2024.</p>
+      <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>ABNT NBR 10520:2023</strong>: informação e documentação — citações em documentos — apresentação. Rio de Janeiro: ABNT, 2023.</p>
+      <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>ABNT NBR 6023:2025</strong>: informação e documentação — referências — elaboração. Rio de Janeiro: ABNT, 2025.</p>
+      <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>ABNT NBR 6028:2021</strong>: informação e documentação — resumo, resenha e recensão — apresentação. Rio de Janeiro: ABNT, 2021.</p>
+      <p>MICROSOFT. <strong>TypeScript: JavaScript with syntax for types</strong>. [S. l.], 2026. Disponível em: https://www.typescriptlang.org/. Acesso em: 13 set. 2026.</p>
+      <p>META PLATFORMS. <strong>React: the library for web and native user interfaces</strong>. [S. l.], 2026. Disponível em: https://react.dev/. Acesso em: 13 set. 2026.</p>
+      <p>REACT HOOK FORM. <strong>React Hook Form: performant, flexible and extensible forms</strong>. [S. l.], 2026. Disponível em: https://react-hook-form.com/. Acesso em: 13 set. 2026.</p>
+      <p>TAILWIND LABS. <strong>Styling with utility classes</strong>. [S. l.], 2026. Disponível em: https://tailwindcss.com/docs/styling-with-utility-classes. Acesso em: 13 set. 2026.</p>
+      <p>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO. Biblioteca Central. <strong>Normalização</strong>. Vitória, 2026. Disponível em: https://biblioteca.ufes.br/normalizacao. Acesso em: 13 set. 2026.</p>
+      <p>VERCEL. <strong>Next.js documentation</strong>. [S. l.], 2026a. Disponível em: https://nextjs.org/docs. Acesso em: 13 set. 2026.</p>
+      <p>VERCEL. <strong>Next.js App Router</strong>. [S. l.], 2026b. Disponível em: https://nextjs.org/docs/app. Acesso em: 13 set. 2026.</p>
+      <p>VERCEL. <strong>How to use Next.js as a backend for your frontend</strong>. [S. l.], 2026c. Disponível em: https://nextjs.org/docs/app/guides/backend-for-frontend. Acesso em: 13 set. 2026.</p>
+      <p>VITEST. <strong>Next generation testing framework</strong>. [S. l.], 2026. Disponível em: https://vitest.dev/. Acesso em: 13 set. 2026.</p>
+      <p>ZOD. <strong>Zod: TypeScript-first schema validation</strong>. [S. l.], 2026. Disponível em: https://zod.dev/. Acesso em: 13 set. 2026.</p>
+    </section>
+
+    <section class="page-break">
+      <h1>APÊNDICE A — INVENTÁRIO TÉCNICO DO REPOSITÓRIO</h1>
+      <table>
+        <thead><tr><th>Área</th><th>Principais arquivos e responsabilidades</th></tr></thead>
+        <tbody>
+          <tr><td>Raiz</td><td><code>package.json</code>, lockfile, configurações do Next.js, TypeScript, ESLint, PostCSS e Vitest.</td></tr>
+          <tr><td>Interface</td><td>Layouts, login, dashboard, auditorias, nova auditoria, análise, parecer e base de conhecimento.</td></tr>
+          <tr><td>Componentes</td><td><code>AppShell</code>, <code>PageHeader</code> e <code>StatusBadge</code>.</td></tr>
+          <tr><td>Configuração</td><td>Navegação, dados sintéticos e esquema de variáveis de ambiente.</td></tr>
+          <tr><td>Auditorias</td><td>Tipos, esquema de criação, interface de repositório e serviço.</td></tr>
+          <tr><td>Análise</td><td>Esquema estruturado e prompts versionados de extração e análise.</td></tr>
+          <tr><td>Regras</td><td>Composição determinística de recomendação.</td></tr>
+          <tr><td>Documentos</td><td>Contrato futuro para parser e páginas extraídas.</td></tr>
+          <tr><td>Conhecimento</td><td>Tipo para documento, versão, fonte, ativação e indexação.</td></tr>
+          <tr><td>Integrações</td><td>Contratos preparatórios para OpenAI e Supabase.</td></tr>
+          <tr><td>API</td><td>Rotas de auditorias e base; operações ausentes retornam 501.</td></tr>
+          <tr><td>Testes</td><td>Três testes unitários e diretórios reservados aos cenários fictícios.</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p><strong>Nota de atualização:</strong> este documento representa o repositório em 13 de setembro de 2026. Mudanças posteriores no software devem gerar nova versão do relatório e nova matriz de maturidade.</p></div>
+      <div class="signature">Tamia Carvalho — autora do projeto acadêmico</div>
+    </section>
+  </main>
+</body>
+</html>
